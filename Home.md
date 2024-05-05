@@ -88,3 +88,25 @@ here i tested this http server code in browser for the endpoint name
 now I tested this http server code in bruno for the endpoint regnumber
 
 <img width="960" alt="regnumber" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/f5935002-ccce-4e8d-8bf4-dfb3a72f9415">
+
+# Docker
+
+- docker images
+- docker ps
+- docker build -t 7376212cb120  .
+
+
+# Dockerfile
+
+`
+FROM golang:1.16-buster AS builder
+WORKDIR /app
+COPY go.* ./
+RUN go mod download
+COPY *.go ./
+RUN go build -o /hello_go_http
+EXPOSE 8080
+ENTRYPOINT ["/hello_go_http"]
+`
+
+<img width="441" alt="docker image rollnum" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/18d42f5a-6a96-4897-b437-ade2781ffa49">
