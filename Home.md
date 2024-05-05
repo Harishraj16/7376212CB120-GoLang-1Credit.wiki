@@ -98,7 +98,7 @@ now I tested this http server code in bruno for the endpoint regnumber
 
 # Dockerfile
 
-`
+
 FROM golang:1.16-buster AS builder
 WORKDIR /app
 COPY go.* ./
@@ -107,6 +107,6 @@ COPY *.go ./
 RUN go build -o /hello_go_http
 EXPOSE 8080
 ENTRYPOINT ["/hello_go_http"]
-`
+
 
 <img width="441" alt="docker image rollnum" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/18d42f5a-6a96-4897-b437-ade2781ffa49">
