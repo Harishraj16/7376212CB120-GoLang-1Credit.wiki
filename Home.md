@@ -1,3 +1,4 @@
+#Account Creation
 Created an account in GitHub, LinkedIn & DockerHub with My personal mail ID
 
 ![Screenshot 2024-05-05 112940](https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/b65963e3-4c21-4912-a516-f1165b65f505)
@@ -24,6 +25,7 @@ Created a repo with a name called "7376212CB120-GoLang-1Credit"
 
 <img width="960" alt="bruno" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/22ae7254-75f8-479b-b0ef-5ce0a11a6d42">
 
+# Http server Creation
 
 first of all, just create a directory named http, 
 then create the go.mod using 
@@ -110,3 +112,34 @@ ENTRYPOINT ["/hello_go_http"]
 
 
 <img width="441" alt="docker image rollnum" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/18d42f5a-6a96-4897-b437-ade2781ffa49">
+
+here our image size exceeds 800mb.
+to reduce the size 
+we need to rewrite the Dockerfile 
+
+FROM golang:1.16-buster AS builder
+
+WORKDIR /app
+
+COPY go.* ./
+
+RUN go mod download
+
+COPY *.go ./
+
+RUN go build -o /hello_go_http
+FROM gcr.io/distroless/base-debian10
+WORKDIR /
+COPY --from=builder /hello_go_http /hello_go_http
+
+EXPOSE 8080
+
+ENTRYPOINT ["/hello_go_http"]
+
+<img width="498" alt="revised" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/22f41f6a-e806-4510-bce3-a381babe5264">
+
+# Pushing My Image to the Docker Hub
+
+
+
+<img width="958" alt="hub push" src="https://github.com/Harishraj16/7376212CB120-GoLang-1Credit/assets/97356861/b0f5619c-eb08-4cc7-9bf5-68fae8b91b10">
